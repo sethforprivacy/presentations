@@ -779,7 +779,7 @@ const Licensing: Page = () => (
     </Steps>
     <Takeaway tone="yellow">
       <Chip bg={FONDANT} fg={ICING}>Today’s three</Chip>
-      Two are MIT and Apache-2.0. Flash Next uses Qwen’s own licence: read it.
+      Inkling 2 Mini is Apache-2.0. 1017 is MIT. Flash Next uses Qwen’s own licence: read it.
     </Takeaway>
     <Footer />
   </div>
@@ -1146,10 +1146,9 @@ Point: you can't un-release weights. Nobody had to ask permission.
 The last dot is yesterday's. Inkling 2 Mini on 20 Nov: Apache 2.0, small enough for one Spark, and it's the small tier on the model page. If I'd cut this deck a week ago it wouldn't be on the rail - that's the argument, not the archive. [thinkingmachines.ai, 2026-11-20]`,
   // 6 Licensing
   `[6:10 · 80s] Open weights let you download and run it. Open source also lets you ship, sell and fork it. Many "open source AI" models aren't, and as with source-available Bitcoin software, the distinction matters a lot. [14-ai.md § Licensing matters]
-Today's three: Qwen 3.8-27B is Apache-2.0; DeepSeek V4.1 Flash 1017 is MIT; Qwen 3.8 Flash Next is the Qwen Community License 1.0 (fine for personal and internal use; extra terms above 100M MAU or US$20M monthly revenue, and for model-as-a-service).
+Today's three, because these are the three on the model page: Inkling 2 Mini is Apache-2.0; DeepSeek V4.1 Flash 1017 is MIT; Qwen 3.8 Flash Next is the Qwen Community License 1.0 (fine for personal and internal use; extra terms above 100M MAU or US$20M monthly revenue, and for model-as-a-service).
 Click to reveal the second card.
-Where it gets interesting is the new frontier releases. Mistral Large 4 is a modified MIT that forbids model-as-a-service resale without a separate contract, and Kimi K3.1 Pro has its own licence text with revenue thresholds - the same $20M-a-year and 100M-MAU shape. Nobody is stopping you running them; they're stopping you building a business on them. [hf.co cards, read 10 Nov]
-And the counterweight in the same fortnight: Ripple-65B and Arete-27B are plain Apache 2.0. Read the licence line, not the word "open".`,
+Name only the models that are on screen. Flash Next is the interesting one: the modern "open" licence is fine to run, and fenced the moment you build a business on it - the same shape you meet in source-available Bitcoin software. Read the licence line, not the word "open". [hf.co cards, checked 2026-11-20]`,
   // 7 Divider: tiers
   `[7:30 · 15s] The practical half. Picking a model is mostly one question: how much RAM or VRAM do you have? [14-ai.md § Start from your RAM]`,
   // 8 Models
