@@ -1115,73 +1115,83 @@ const QnA: Page = () => (
 
 /* ═════════════════════════ Speaker notes ═════════════════════════ */
 // Index-aligned with the page array below. Talking points are paraphrases in Seth's voice, not quotes; each carries
-// its intel-layer pointer (findings/14-ai.md unless noted) so it can be re-checked. Target: a 25-minute slot — 18:40 of
-// talk including a ~3:30 live demo, then ~6 minutes of Q&A. Numeric claims re-checked 2026-11-20.
+// its intel-layer pointer (findings/14-ai.md unless noted) so it can be re-checked. Target: 25 minutes of talk
+// including a ~4:00 live demo, then 5 minutes of Q&A (deck ends 25:00 exactly, Q&A page runs to 30:00). Numeric claims
+// re-checked 2026-11-20.
 
 export const notes: (string | undefined)[] = [
   // 1 Cover
   `[0:00 · 45s] Disclose up front: COO at Cake Wallet, and Cake runs its own AI on-prem, so this is company work as well as a personal obsession.
 Honest arc, briefly: you were a sceptic of AI hype and of hosted AI's privacy for years, and came round this summer once open-weight models got good enough to run yourself. Not an early adopter. [14-ai.md § How the turn happened; voice.md § Mood and register in 2026]
-Set expectations for the 25-minute slot: about 18 minutes of talk with a live demo in the middle, then questions. If I run long, the cut is the licensing page and the ladder detail — say so only if it starts to slip.`,
+Set expectations: 25 minutes of talk with a live demo in the middle, then five minutes of questions at the end. If I'm running long, the cut is the licensing page detail and the densification line — say so only if it slips.`,
   // 2 Renting
-  `[0:45 · 75s] Three ways renting bites. Keep it calm, no doom. [voice.md § Never say 1, 14]
+  `[0:45 · 120s] Three ways renting bites. Keep it calm, no doom. [voice.md § Never say 1, 14]
 Privacy: what you type into a chatbot is a record of how you think, not just what you know. [voice.md slide-ready line 28, paraphrased] Hosted "we don't log" is the VPN trust model: a promise, not a guarantee. [14-ai.md § 2025-07 spoken]
 Cost (US prices, Nov 2026): ChatGPT Go $8, Plus $20, Pro $100/$200/$500; Claude Pro $20, Max $100, Ultra $200 (Max 20x renamed 30 Oct); Google AI Pro $19.99, Ultra $99.99–199.99. Your view: plans are subsidised and will get narrower as labs chase profit. [14-ai.md § Subscriptions are subsidised]
-Access: Anthropic cut Claude Code weekly limits 17% from mid-September (BleepingComputer, 2026-08-29). OpenAI announced a Pro 200 cut from 20x to 10x Plus usage in early October, then reversed it and doubled limits on 29–30 Oct. Point isn't which way it went: it's that someone else turns the dial. Cake waited months for frontier-lab cyber access and never got in. [14-ai.md § Who gets access]`,
+Access: Anthropic cut Claude Code weekly limits 17% from mid-September (BleepingComputer, 2026-08-29). OpenAI announced a Pro 200 cut from 20x to 10x Plus usage in early October, then reversed it and doubled limits on 29–30 Oct. Point isn't which way it went: it's that someone else turns the dial. Cake waited months for frontier-lab cyber access and never got in. [14-ai.md § Who gets access]
+The absurd bit, if the room is with you: Fable refused to review a BTCPay plugin it had written itself, and a guardrail blocked a search of your own PR for the word "security" (August). Cake applied to both labs' cyber programs instead, and is still pending. Disclose it plainly: you signed the BPI open-weights letter in August. [14-ai.md § Access, guardrails and open weights]
+Why it matters beyond convenience: as with the GPG export fight, closed models leave you beholden to whatever jurisdiction they live in.`,
   // 3 Thesis
-  `[2:00 · 75s] The core idea for this room: owning your intelligence is self-custody for AI. Sovereign money is the base you build a free life on; your own model is the same kind of base for your thinking. [14-ai.md § Owning your intelligence; voice.md line 90, paraphrased]
+  `[2:45 · 75s] The core idea for this room: owning your intelligence is self-custody for AI. Sovereign money is the base you build a free life on; your own model is the same kind of base for your thinking. [14-ai.md § Owning your intelligence; voice.md line 90, paraphrased]
 Tie it to the conference's own thread: fewer things in your life that someone else can switch off. A model on your own hardware is one more of those.
 Private: never leaves your LAN. Unlimited: no weekly cap, so agents can run all night. Yours: no one can retire the model you rely on or change its rules.`,
   // 4 Divider: pace
-  `[3:15 · 10s] Transition. Why this talk exists in 2026 and not 2025: the open models caught up.`,
+  `[4:00 · 10s] Transition. Why this talk exists in 2026 and not 2025: the open models caught up.`,
   // 5 Timeline
-  `[3:25 · 75s] Public weight dates (HF commits, checked 2026-11-20): Kimi K3 27 Jul; DeepSeek V4 Flash 0731 checkpoint 31 Jul; Qwen 3.8-27B 14 Aug; GLM 5.3 Flash and Qwen 3.8 Flash Next 26 Aug; DeepSeek V4.1 Flash 10 Sep; Xiaomi MiMo V2.6 Flash 21 Sep; DeepSeek V4.1 Flash 1017 on 17 Oct; Mistral Large 4 on 29 Oct (~1T, 49B active, modified-MIT licence); Kimi K3.1 Pro 2 Nov (2.8T).
+  `[4:10 · 120s] Public weight dates (HF commits, checked 2026-11-20): Kimi K3 27 Jul; DeepSeek V4 Flash 0731 checkpoint 31 Jul; Qwen 3.8-27B 14 Aug; GLM 5.3 Flash and Qwen 3.8 Flash Next 26 Aug; DeepSeek V4.1 Flash 10 Sep; Xiaomi MiMo V2.6 Flash 21 Sep; DeepSeek V4.1 Flash 1017 on 17 Oct; Mistral Large 4 on 29 Oct (~1T, 49B active, modified-MIT licence); Kimi K3.1 Pro 2 Nov (2.8T).
 Eighteen counts the ones not on the rail too: Qwen 3.8 Max, DeepSeek V4 Pro 0813, GLM 5.3, Reflection Beam 1.0, MiniMax M3.1 Flash, Ling 3.1 Flash, Ripple-65B Preview (4 Nov, Apache 2.0, one Spark) and Arete-27B (6 Nov, a 3.8-27B fine-tune). Nothing bigger than Kimi K3.1 has left a lab since.
 Your story order: Kimi K3 changed things for cyber work first, then DeepSeek V4 Flash is what made Cake host locally. [14-ai.md § How the turn happened]
 1017 is still the newest DeepSeek Flash. A minor update to V4.1 Flash: much better at agentic coding (Terminal-Bench 4.0 31.2 → 42.3, vendor-reported), shorter answers. On the public Terminal-Bench 4.1 board it sits at 38.5 against Opus 5's 53.3 and Opus 5.5's 65.8 (checked 20 Nov) — the leader moved to 5.5, and the gap is still real.
+The other side of the ledger, so nobody thinks this is one-way: the closed models still lead. GitHub's Copilot Fusion tops the public Terminal-Bench 4.1 board at 71.2 (17 Nov), and Alibaba shipped Qwen 4 as a closed Max model - no weights at all. Many of the best "open" models are distillations of frontier work, and the labs still lead on long-horizon tasks. [14-ai.md § Frontier labs are still ahead] Say it plainly: the argument isn't that open has won. It's that open is now good enough to own.
 Point: you can't un-release weights. Nobody had to ask permission.`,
   // 6 Licensing
-  `[4:40 · 50s] Open weights let you download and run it. Open source also lets you ship, sell and fork it. Many "open source AI" models aren't, and as with source-available Bitcoin software, the distinction matters a lot. [14-ai.md § Licensing matters]
+  `[6:10 · 80s] Open weights let you download and run it. Open source also lets you ship, sell and fork it. Many "open source AI" models aren't, and as with source-available Bitcoin software, the distinction matters a lot. [14-ai.md § Licensing matters]
 Today's three: Qwen 3.8-27B is Apache-2.0; DeepSeek V4.1 Flash 1017 is MIT; Qwen 3.8 Flash Next is the Qwen Community License 1.0 (fine for personal and internal use; extra terms above 100M MAU or US$20M monthly revenue, and for model-as-a-service).
-Click to reveal the second card.`,
+Click to reveal the second card.
+Where it gets interesting is the new frontier releases. Mistral Large 4 is a modified MIT that forbids model-as-a-service resale without a separate contract, and Kimi K3.1 Pro has its own licence text with revenue thresholds - the same $20M-a-year and 100M-MAU shape. Nobody is stopping you running them; they're stopping you building a business on them. [hf.co cards, read 10 Nov]
+And the counterweight in the same fortnight: Ripple-65B and Arete-27B are plain Apache 2.0. Read the licence line, not the word "open".`,
   // 7 Divider: tiers
-  `[5:30 · 15s] The practical half. Picking a model is mostly one question: how much RAM or VRAM do you have? [14-ai.md § Start from your RAM]`,
+  `[7:30 · 15s] The practical half. Picking a model is mostly one question: how much RAM or VRAM do you have? [14-ai.md § Start from your RAM]`,
   // 8 Models
-  `[5:45 · 80s] Small: Qwen 3.8-27B. Dense 27B, ~17 GB at 4-bit, fits a 24 GB GPU or a 48 GB Mac. Vendor-reported, it beats Opus 4.6 on SWE-bench Pro (61.7 vs 53.4).
+  `[7:45 · 105s] Small: Qwen 3.8-27B. Dense 27B, ~17 GB at 4-bit, fits a 24 GB GPU or a 48 GB Mac. Vendor-reported, it beats Opus 4.6 on SWE-bench Pro (61.7 vs 53.4).
 Medium: Qwen 3.8 Flash Next. 125B MoE with only 6B active per token (plus a 51B lookup table that can live on SSD), so it's fast. NVIDIA's FP4-Local build (~96 GiB) is validated on one DGX Spark.
 Large: DeepSeek V4.1 Flash 1017. Don't let "Flash" fool you: 552B MoE, 16B active, plus 196B of Engram memory (~763B on disk). The 2.9-bit build (~196 GiB) runs on two Sparks with the memory tables on SSD; full-quality weights want four.
-It's the one in the demo. On a private CVE benchmark it scored 87.5% pass@3; that's from the post you quote-posted (@pilvar222, 22 Oct), not your own measurement. Your own line: it's been beating every other model you can run locally, and much faster than GLM 5.3.`,
+It's the one in the demo. On a private CVE benchmark it scored 87.5% pass@3; that's from the post you quote-posted (@pilvar222, 22 Oct), not your own measurement. Your own line: it's been beating every other model you can run locally, and much faster than GLM 5.3.
+If 27B feels tight, the week after the rail ended brought two more: Ripple-65B, dense and Apache 2.0, fits one Spark at NVFP4; and Arete-27B, a Qwen 3.8-27B fine-tune. The small end keeps improving without new hardware. [HF, checked 7 Nov]`,
   // 9 RTX 3090
-  `[7:05 · 50s] 129.4 tok/s: HyperQwen field report #428 (2 Nov), one 3090 at 250 W, vLLM 0.32, DFlash2 speculative decoding, default sampling. The repo's own benchmark table still says 121.8, so "120 to 130" is the honest range. Plain llama.cpp without speculation does ~40, so the software matters as much as the card.
+  `[9:30 · 60s] 129.4 tok/s: HyperQwen field report #428 (2 Nov), one 3090 at 250 W, vLLM 0.32, DFlash2 speculative decoding, default sampling. The repo's own benchmark table still says 121.8, so "120 to 130" is the honest range. Plain llama.cpp without speculation does ~40, so the software matters as much as the card.
 Price: used cards sold for a median of about $1,580 on US eBay (651 sales to 20 Nov; typical band $1,470–1,700), up from roughly $1,000–1,450 in September. Sellers are asking ~$2,000, so offer near the sold band. Card only: you need a PC around it.
-If you game on a PC already, this is your on-ramp.`,
+If you game on a PC already, this is your on-ramp. And the software gap is the story: the same card does roughly 40 plain and 130 with speculation.`,
   // 10 MacBook Pro
-  `[7:55 · 50s] 74 tok/s: Splash 1.0 launch figure, M5 Pro 48 GB, 4-bit, coding prompts, speculative drafts on. An independent M5 Pro run got ~59 on code and ~40 on prose, so say "40 to 75 depending on the work". Splash is at 1.6.x now (faster first token), no new absolute figure.
+  `[10:30 · 60s] 74 tok/s: Splash 1.0 launch figure, M5 Pro 48 GB, 4-bit, coding prompts, speculative drafts on. An independent M5 Pro run got ~59 on code and ~40 on prose, so say "40 to 75 depending on the work". Splash is at 1.6.x now (faster first token), no new absolute figure.
 Price: the 14" M5 Pro starts at $1,999 (16 GB) on Apple's US store, read 20 Nov; the 48 GB build lands around $3,100. That's arithmetic from the configurator delta, not a quoted price — memory prices are moving, so check on the day.
 Your point: you were going to buy a laptop anyway; this is base specs versus bumped specs. People think they need far more hardware than they do. [14-ai.md § Upgrade what you'd buy anyway]
-Paraguay: DNIT treats a personal computer as a personal-use item, so bringing a laptop in is exempt. Nissei lists an M5 Pro 24 GB / 2 TB at ₲24.1M (~$3,900).`,
+Paraguay: DNIT treats a personal computer as a personal-use item, so bringing a laptop in is exempt. Nissei lists an M5 Pro 24 GB / 2 TB at ₲24.1M (~$3,900).
+Be straight about the caveat: a laptop is not the best tool for serving, because prefill is slow. The Studios are the ones that are okay. [14-ai.md § Start from your RAM]`,
   // 11 DGX Spark
-  `[8:45 · 50s] 55.6 tok/s prose, 1 user (MiaAI-Lab TensorFold v1.1.4, 2026-10-27); ~110 on code. Newer recipes have moved it: 57 prose / 111 code on an EXL3 + DFlash2 build, and 89 short decode on upstream TensorFold 1.2.1. So say 55 to 90. Another single-Spark recipe gets ~266–292 tok/s total across 16 users, which is the point of this box.
+  `[11:30 · 65s] 55.6 tok/s prose, 1 user (MiaAI-Lab TensorFold v1.1.4, 2026-10-27); ~110 on code. Newer recipes have moved it: 57 prose / 111 code on an EXL3 + DFlash2 build, and 89 short decode on upstream TensorFold 1.2.1. So say 55 to 90. Another single-Spark recipe gets ~266–292 tok/s total across 16 users, which is the point of this box.
 Price: NVIDIA's US price went $3,999 at launch → $4,699 (Feb) → $6,950 (2 Oct 2026) with the memory shortage, and it's still $6,950 on 17 Nov — though NVIDIA's own store is out of stock and Micro Center had them at $6,949.99. Cake paid about $4,600 each. Partner GB10 boxes run ~$6,000–8,000 (cheapest the ASUS GX10 at $5,999, out of stock since). A new 64 GB Spark is $4,999, too small for this tier.
-Your "Uncle Jim" idea: one box serving family and friends. Present it as a possibility; your own family isn't there yet. [14-ai.md § Recommendations, Uncle Jim]`,
+Your "Uncle Jim" idea: one box serving family and friends. Present it as a possibility; your own family isn't there yet. [14-ai.md § Recommendations, Uncle Jim]
+The honest spec: 273 GB/s of memory bandwidth, so a 120B model sits at roughly 35-40 tok/s. It holds a big model; it writes slowly. That is the whole trade against a Studio. [xyspace.dev, 11 Nov]`,
   // 12 Mac Studio
-  `[9:35 · 50s] 145 tok/s prose and 206 on code, one stream, greedy, 6-bit, TensorFold, M5 Ultra 256 GB (BobClawblaw, 2026-10-12). Your own oMLX recipe on the same machine did 118 prose / 155 code at T=0 (github.com/sethforprivacy/Qwen3.8-Flash-Next-M5-Ultra-oMLX); TensorFold has pulled ahead on decode since.
-Why over twice the Spark on the same model: memory bandwidth. Faster memory, faster answers.
+  `[12:35 · 60s] 145 tok/s prose and 206 on code, one stream, greedy, 6-bit, TensorFold, M5 Ultra 256 GB (BobClawblaw, 2026-10-12). Your own oMLX recipe on the same machine did 118 prose / 155 code at T=0 (github.com/sethforprivacy/Qwen3.8-Flash-Next-M5-Ultra-oMLX); TensorFold has pulled ahead on decode since.
+Why over twice the Spark on the same model: memory bandwidth. Faster memory, faster answers. That's what the money buys here - not compute, bandwidth.
 Price: Apple US $10,799 (36-core CPU / 80-core GPU, 256 GB, 1 TB); the 64-core-GPU 256 GB build is ~$9,500. Cheaper route to this model: Mac Studio M5 Max 128 GB at ~$5,400. In Asunción, Nissei has a base Mac Studio at ~$4,100 vs $2,499 in the US, so buy it abroad if you can.
 DeepSeek 1017 on a Mac: only measured on the 512 GB M5 Ultra so far (~54 tok/s chat, unmerged TensorFold PR #1720); it needs ~284 GiB, so not on 256 GB. Say so if asked — and that Apple's 512 GB Ultra was $22,299 with a 13–15 week lead time on 3 Nov, so nobody is buying one for this talk.`,
   // 13 2× DGX Spark
-  `[10:25 · 55s] 80.7 tok/s prose at T=0, thinking off, TensorFold TP=2, 2.9-bit EXL3 with the Engram tables on local NVMe, speculative drafts on (MiaAI-Lab, updated 2026-10-29). At DeepSeek's recommended temperature 1.0 it's ~49 prose / ~98 code (ursuciprian v1.2.3, 2026-11-16 — the single-stream numbers didn't move, it just widened the multi-user gap). Say "50 to 80".
+  `[13:35 · 80s] 80.7 tok/s prose at T=0, thinking off, TensorFold TP=2, 2.9-bit EXL3 with the Engram tables on local NVMe, speculative drafts on (MiaAI-Lab, updated 2026-10-29). At DeepSeek's recommended temperature 1.0 it's ~49 prose / ~98 code (ursuciprian v1.2.3, 2026-11-16 — the single-stream numbers didn't move, it just widened the multi-user gap). Say "50 to 80".
 Price: 2 × $6,950 = $13,900; NVIDIA listed two boxes plus a cable at $13,999 on 11 Nov.
-Cake: your Sparks run DeepSeek 1017 on four boxes and MiMo V2.6 Flash on four more (your X post, 2026-10-23). Four Sparks with full-quality weights do ~65–97 tok/s. Eight is overkill for anyone; Cake could get away with four. [14-ai.md § Eight Sparks are overkill]
+Cake: your Sparks run DeepSeek 1017 on four boxes and MiMo V2.6 Flash on four more (your X post, 2026-10-23). Four Sparks with full-quality weights do ~65–97 tok/s. Eight is overkill for anyone; Cake could get away with four. The reason eight exists is not speed: it's running three models at once and A/B testing a new one without tearing down the live one. [14-ai.md § Eight Sparks are overkill]
 Why own it: findings and exploits never leave the building, and there's no meter. First week of local scanning cost about $6 of electricity against an estimated $3k on a frontier API. [14-ai.md § Run it on-prem; § Cost]
 Segue: "Let me show you what that's for."`,
   // 14 Ladder
-  `[11:20 · 50s] Leave this up for photos; prices are what people asked for after the first version of this talk.
+  `[14:55 · 80s] Leave this up for photos; prices are what people asked for after the first version of this talk.
 Running cost in Paraguay: ANDE residential works out to about ₲404/kWh ≈ $0.065 (ABC Color example bill, Nov 2025; BCP rate ₲6,265/$ on 20 Nov 2026). 200 W × 4 h × 30 days = 24 kWh ≈ $1.56/month. Even two Sparks flat out 24/7 (~340 W) is ~$16/month, less than one ChatGPT Plus seat.
 Local hook if it fits: ANDE just created a tariff class for data centres and AI (Resolution P/Nº 52552/2026, ~$0.05/kWh; Última Hora, 26 Oct 2026). The country is courting AI compute; you can host your own for pennies.
-Honest bit: hardware prices rose all year with the memory shortage; an RTX 5090 is $1,999 MSRP, $6,550 at the cheapest US listing (17 Nov) and $7,700 for the ASUS TUF, and ~$13,200 at Nissei. Prices move weekly; check on the day.`,
+Honest bit: hardware prices rose all year with the memory shortage; an RTX 5090 is $1,999 MSRP, $6,550 at the cheapest US listing (17 Nov) and $7,700 for the ASUS TUF, and ~$13,200 at Nissei. Prices move weekly; check on the day.
+The counter to "I'll wait for prices to fall": smaller models keep getting smarter per gigabyte of memory - the densification law - and that's what eventually balances the hardware cost. Don't buy for the model you'll need next year. Buy for the one you need now. [14-ai.md § Sustainability]`,
   // 15 Demo intro
-  `[12:10 · 45s, then ~3:30 live] Read the prompt aloud. Rules: one prompt, no edits, no cloud. Then switch to herdr (left pane ./run.sh, right pane ./monitor.sh) and press enter.
+  `[16:15 · 45s, then ~4:00 live] Read the prompt aloud. Rules: one prompt, no edits, no cloud. Then switch to herdr (left pane ./run.sh, right pane ./monitor.sh) and press enter.
 Runbook and fallbacks: decks/local-ai-matters/demo/keygen-audit/README.md. Rehearse with ./rehearse.sh 10 beforehand.
 Narrate while it works:
 - What it's reading: keygen.py makes a 12-word BIP39 seed. The tests pass. Looks fine.
@@ -1193,18 +1203,20 @@ If it stalls ~30 s: say so plainly, switch to the laptop fallback (Qwen 3.8-27B,
 Remote talk: share the whole screen so the switch to herdr shows; the Sparks are on your home network, so the only link at risk is the call. If the call drops, the agent keeps running under herdr; rejoin and reattach.
 Keep hostnames and how the cluster is reached off the screen. [14-ai.md Handle with care]`,
   // 16 Demo recap
-  `[16:25 · 45s] What just happened, in order. The planted bug: random.seed(int(time.time())) in generate_entropy. wallet.json publishes the creation date and an 8-hex fingerprint, so a day of seconds is 86,400 guesses; the reference PoC finds the phrase in under a second on a laptop.
+  `[21:00 · 75s] What just happened, in order. The planted bug: random.seed(int(time.time())) in generate_entropy. wallet.json publishes the creation date and an 8-hex fingerprint, so a day of seconds is 86,400 guesses; the reference PoC finds the phrase in under a second on a laptop.
 Why this matters: a traditional audit for this would have been weeks and tens of thousands of dollars; now it's a prompt on hardware you own, running all the time. Pair it with: auditors still matter. [14-ai.md § Audit economics flipped; Recommendations]
-Defenders win if they have the same tools; this is how you make sure you do. [14-ai.md § Defenders win]`,
+Defenders win if they have the same tools; this is how you make sure you do. [14-ai.md § Defenders win]
+What the harness actually looks like at Cake, if someone asks how to copy it: nightly scans of every open PR, three passes with no shared context, an ensemble to cut false positives, a verification pass by a different model, then an automated exploit chain tested against a real wallet APK in an emulator. Your domain knowledge is the edge - you can write better harnesses and better verification than an attacker can. [14-ai.md § Recommendations]`,
   // 17 Start now
-  `[17:10 · 60s] You're already an AI user if you want local AI, so let the AI you use set up your local one. That's how you run yours. [14-ai.md § Don't hand-manage it; voice.md lines 91–92, paraphrased]
+  `[22:15 · 115s] You're already an AI user if you want local AI, so let the AI you use set up your local one. That's how you run yours. [14-ai.md § Don't hand-manage it; voice.md lines 91–92, paraphrased]
 Splash is Apple-silicon only, hence the Mac/PC split. Be straight about speed: the tier numbers come from tuned stacks (Splash on the Mac, the HyperQwen recipe on the 3090). Plain llama.cpp (what Ollama and LM Studio's GGUF path run) does the same 27B at roughly 16–27 tok/s on an M5 Pro and ~40–66 on a 3090: the easy start, not the fast one.
 The harness in the demo: Oh My Pi for the agent, herdr to keep sessions alive across machines. Mention only if asked.
-Scope your agents: even frontier models make mistakes. The security boundary is the machine you prompt from. [14-ai.md § Scope agent access; § The security boundary]`,
+For anyone who can't host yet, the hosted ladder, worst to best: a VPN-style promise not to log; then end-to-end encrypted and attested, which is how Maple serves open weights; then local. Disclose NanoGPT as a Cake partner if you name it. [14-ai.md § Hosted ladder]
+Scope your agents. Even frontier models make mistakes: you handed one a presentation and asked it to delete a line, and it deleted the whole deck. The security boundary is the machine you're prompting from, not the box running the model. Separate duties if you can; don't be paralysed about it. [14-ai.md § Scope agent access; § The security boundary]`,
   // 18 Close
-  `[18:10 · 30s] Close: local AI is freedom tech. Same lesson this room already learned with keys and nodes, applied to the thing that thinks with you. Thank the organisers and Bitcoin Paraguay, then go straight to questions.`,
+  `[24:10 · 50s] Close: local AI is freedom tech. Same lesson this room already learned with keys and nodes, applied to the thing that thinks with you. Thank the organisers and Bitcoin Paraguay, then go straight to questions. One line if you want a landing: you already trust your keys to math - this is the same move for the thing that thinks with you. [voice.md § Close, paraphrased]`,
   // 19 Q&A
-  `[18:40 → 25:00] Leave this up for the whole Q&A so people can scan the slides and the demo kit.
+  `[25:00 → 30:00] Leave this up for the whole Q&A so people can scan the slides and the demo kit.
 Prepared answers:
 - Which machine? Whatever you'd buy anyway, with more memory. Used 3090 if you have a PC; a 48 GB Mac if you're buying a laptop; a Spark or Mac Studio for a household.
 - Chinese labs? The weights run offline on your box and can't phone home on their own; the risk is their hosted APIs, which you shouldn't use for these models. [14-ai.md § Open weights ≠ Chinese APIs]
