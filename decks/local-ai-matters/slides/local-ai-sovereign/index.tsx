@@ -14,7 +14,6 @@ import cakeLogo from './assets/brand/cake-horizontal-fondant.svg';
 import cakeLogoMono from './assets/brand/cake-horizontal-mono-fondant.svg';
 import sethPhoto from './assets/people/seth-ai.png';
 import qrSlides from './assets/qr/slides.svg';
-import qrDemo from './assets/qr/demo.svg';
 
 /* ───────────────────────── Fonts (Wix Madefor Text + IBM Plex Mono, as in the Cake Wallet app) ───────────────────────── */
 
@@ -126,11 +125,11 @@ const RELEASE_COUNT = 'Sixteen major open-weight releases in just over three mon
 const MODELS: { tier: TierKey; name: string; shape: string; memory: string; fits: string; good: string; licence: string }[] = [
   {
     tier: 'small',
-    name: 'Qwen 3.8-27B',
-    shape: '27B dense',
-    memory: '≈ 17 GB at 4-bit',
-    fits: '24 GB GPU · 48 GB Mac',
-    good: 'Coding, chat and vision. Where everyone should start.',
+    name: 'Inkling 2 Mini',
+    shape: '26B MoE · 3.4B active',
+    memory: '≈ 20 GB, natively 4-bit',
+    fits: '32 GB Mac · one Spark',
+    good: 'Best open model under 100B right now. Coding, chat and vision.',
     licence: 'Apache-2.0',
   },
   {
@@ -813,7 +812,8 @@ const Models: Page = () => (
             <Chip bg={TIER_COLOR[m.tier]}>{TIER_NAME[m.tier]}</Chip>
             <span style={{ fontFamily: MONO, fontSize: 22, color: MUTED }}>{m.licence}</span>
           </div>
-          <div style={{ fontSize: 42, fontWeight: 700, letterSpacing: '-0.02em', lineHeight: 1.1, minHeight: 92 }}>{m.name}</div>
+          <div style={{ fontSize: 42, fontWeight: 700, letterSpacing: '-0.02em', lineHeight: 1.1, minHeight: 92 }}>
+            {m.name}</div>
           <Spec k="shape">{m.shape}</Spec>
           <Spec k="memory">{m.memory}</Spec>
           <Spec k="fits">{m.fits}</Spec>
@@ -955,7 +955,7 @@ const DemoIntro: Page = () => (
     <div style={{ position: 'absolute', left: 1120, right: PAD_X, top: 420, display: 'flex', flexDirection: 'column', gap: 18 }}>
       <DemoFact k="model">DeepSeek V4.1 Flash 1017</DemoFact>
       <DemoFact k="hardware">Cake’s DGX Sparks, on-prem</DemoFact>
-      <DemoFact k="harness">Oh My Pi, inside herdr</DemoFact>
+      <DemoFact k="harness">Pi, inside herdr</DemoFact>
       <DemoFact k="target">tinywallet, a 74-line keygen</DemoFact>
       <DemoFact k="rules">One prompt. No edits. No cloud.</DemoFact>
     </div>
@@ -1080,14 +1080,13 @@ const Close: Page = () => (
 
 const AskRow = ({ children }: { children: ReactNode }) => (
   <div style={{ display: 'flex', gap: 20, fontSize: 34, lineHeight: 1.4, borderTop: `2px solid ${RULE}`, paddingTop: 18 }}>
-    <span style={{ fontFamily: MONO, color: MUTED }}>?</span>
     <span>{children}</span>
   </div>
 );
 
 const QrCard = ({ src, label }: { src: string; label: string }) => (
   <div style={{ background: WHITE, borderRadius: 'var(--osd-radius)', padding: 26, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
-    <img src={src} alt="" style={{ width: 230, height: 230, display: 'block' }} />
+    <img src={src} alt="" style={{ width: 300, height: 300, display: 'block' }} />
     <span style={{ fontFamily: MONO, fontSize: 24 }}>{label}</span>
   </div>
 );
@@ -1105,9 +1104,8 @@ const QnA: Page = () => (
       <AskRow>Can I run one for my family?</AskRow>
       <AskRow>What if I only have a phone?</AskRow>
     </div>
-    <div style={{ position: 'absolute', left: 1080, top: 420, display: 'flex', gap: 28 }}>
+    <div style={{ position: 'absolute', left: 1200, top: 420, display: 'flex', gap: 28 }}>
       <QrCard src={qrSlides} label="these slides" />
-      <QrCard src={qrDemo} label="the demo kit" />
     </div>
     <Footer band />
   </div>
@@ -1143,7 +1141,8 @@ Eighteen counts the ones not on the rail too: Qwen 3.8 Max, DeepSeek V4 Pro 0813
 Your story order: Kimi K3 changed things for cyber work first, then DeepSeek V4 Flash is what made Cake host locally. [14-ai.md § How the turn happened]
 1017 is still the newest DeepSeek Flash. A minor update to V4.1 Flash: much better at agentic coding (Terminal-Bench 4.0 31.2 → 42.3, vendor-reported), shorter answers. On the public Terminal-Bench 4.1 board it sits at 38.5 against Opus 5's 53.3 and Opus 5.5's 65.8 (checked 20 Nov) — the leader moved to 5.5, and the gap is still real.
 The other side of the ledger, so nobody thinks this is one-way: the closed models still lead. GitHub's Copilot Fusion tops the public Terminal-Bench 4.1 board at 71.2 (17 Nov), and Alibaba shipped Qwen 4 as a closed Max model - no weights at all. Many of the best "open" models are distillations of frontier work, and the labs still lead on long-horizon tasks. [14-ai.md § Frontier labs are still ahead] Say it plainly: the argument isn't that open has won. It's that open is now good enough to own.
-Point: you can't un-release weights. Nobody had to ask permission.`,
+Point: you can't un-release weights. Nobody had to ask permission.
+And if the rail feels out of date: the newest one is yesterday's. Inkling 2 Mini landed on 20 Nov, Apache 2.0, small enough for one Spark - which is why this page is the argument and not the archive. [thinkingmachines.ai, 2026-11-20]`,
   // 6 Licensing
   `[6:10 · 80s] Open weights let you download and run it. Open source also lets you ship, sell and fork it. Many "open source AI" models aren't, and as with source-available Bitcoin software, the distinction matters a lot. [14-ai.md § Licensing matters]
 Today's three: Qwen 3.8-27B is Apache-2.0; DeepSeek V4.1 Flash 1017 is MIT; Qwen 3.8 Flash Next is the Qwen Community License 1.0 (fine for personal and internal use; extra terms above 100M MAU or US$20M monthly revenue, and for model-as-a-service).
@@ -1153,13 +1152,15 @@ And the counterweight in the same fortnight: Ripple-65B and Arete-27B are plain 
   // 7 Divider: tiers
   `[7:30 · 15s] The practical half. Picking a model is mostly one question: how much RAM or VRAM do you have? [14-ai.md § Start from your RAM]`,
   // 8 Models
-  `[7:45 · 105s] Small: Qwen 3.8-27B. Dense 27B, ~17 GB at 4-bit, fits a 24 GB GPU or a 48 GB Mac. Vendor-reported, it beats Opus 4.6 on SWE-bench Pro (61.7 vs 53.4).
+  `[7:45 · 105s] Small: Inkling 2 Mini. Released yesterday: Apache 2.0, 26B MoE with 3.4B active, looped so the middle layers run three times, ~20 GB in the precision it was trained in. One Spark, or any 32 GB Mac. The vendor says it leads every open model under 100B on DeepSWE v1.1 and Vals Index; that's their number, nobody has measured it on a 3090 yet. [thinkingmachines.ai/news/inkling-2-mini, 2026-11-20]
+If someone asks what to install today: Qwen 3.8-27B still fits a 24 GB card and has the community numbers; Inkling is newer and better but a day old. Say both.
 Medium: Qwen 3.8 Flash Next. 125B MoE with only 6B active per token (plus a 51B lookup table that can live on SSD), so it's fast. NVIDIA's FP4-Local build (~96 GiB) is validated on one DGX Spark.
 Large: DeepSeek V4.1 Flash 1017. Don't let "Flash" fool you: 552B MoE, 16B active, plus 196B of Engram memory (~763B on disk). The 2.9-bit build (~196 GiB) runs on two Sparks with the memory tables on SSD; full-quality weights want four.
 It's the one in the demo. On a private CVE benchmark it scored 87.5% pass@3; that's from the post you quote-posted (@pilvar222, 22 Oct), not your own measurement. Your own line: it's been beating every other model you can run locally, and much faster than GLM 5.3.
 If 27B feels tight, the week after the rail ended brought two more: Ripple-65B, dense and Apache 2.0, fits one Spark at NVFP4; and Arete-27B, a Qwen 3.8-27B fine-tune. The small end keeps improving without new hardware. [HF, checked 7 Nov]`,
   // 9 RTX 3090
-  `[9:30 · 60s] 129.4 tok/s: HyperQwen field report #428 (2 Nov), one 3090 at 250 W, vLLM 0.32, DFlash2 speculative decoding, default sampling. The repo's own benchmark table still says 121.8, so "120 to 130" is the honest range. Plain llama.cpp without speculation does ~40, so the software matters as much as the card.
+  `[9:30 · 60s] These ladder numbers are Qwen 3.8-27B, because that's what the community measured; say so if anyone asks why the small tier differs from the previous page.
+129.4 tok/s: HyperQwen field report #428 (2 Nov), one 3090 at 250 W, vLLM 0.32, DFlash2 speculative decoding, default sampling. The repo's own benchmark table still says 121.8, so "120 to 130" is the honest range. Plain llama.cpp without speculation does ~40, so the software matters as much as the card.
 Price: used cards sold for a median of about $1,580 on US eBay (651 sales to 20 Nov; typical band $1,470–1,700), up from roughly $1,000–1,450 in September. Sellers are asking ~$2,000, so offer near the sold band. Card only: you need a PC around it.
 If you game on a PC already, this is your on-ramp. And the software gap is the story: the same card does roughly 40 plain and 130 with speculation.`,
   // 10 MacBook Pro
@@ -1210,7 +1211,7 @@ What the harness actually looks like at Cake, if someone asks how to copy it: ni
   // 17 Start now
   `[22:15 · 115s] You're already an AI user if you want local AI, so let the AI you use set up your local one. That's how you run yours. [14-ai.md § Don't hand-manage it; voice.md lines 91–92, paraphrased]
 Splash is Apple-silicon only, hence the Mac/PC split. Be straight about speed: the tier numbers come from tuned stacks (Splash on the Mac, the HyperQwen recipe on the 3090). Plain llama.cpp (what Ollama and LM Studio's GGUF path run) does the same 27B at roughly 16–27 tok/s on an M5 Pro and ~40–66 on a 3090: the easy start, not the fast one.
-The harness in the demo: Oh My Pi for the agent, herdr to keep sessions alive across machines. Mention only if asked.
+The harness in the demo: Pi for the agent, herdr to keep sessions alive across machines. Mention only if asked.
 For anyone who can't host yet, the hosted ladder, worst to best: a VPN-style promise not to log; then end-to-end encrypted and attested, which is how Maple serves open weights; then local. Disclose NanoGPT as a Cake partner if you name it. [14-ai.md § Hosted ladder]
 Scope your agents. Even frontier models make mistakes: you handed one a presentation and asked it to delete a line, and it deleted the whole deck. The security boundary is the machine you're prompting from, not the box running the model. Separate duties if you can; don't be paralysed about it. [14-ai.md § Scope agent access; § The security boundary]`,
   // 18 Close

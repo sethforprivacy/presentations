@@ -1,7 +1,7 @@
 # Live demo: break it first
 
 The live demo for *AI That Never Leaves Your Laptop* (Sovereign Conference, Asunción, 22 Nov 2026).
-DeepSeek V4.1 Flash 1017, served on our own DGX Sparks, runs in Oh My Pi (OMP) inside herdr. It audits a
+DeepSeek V4.1 Flash 1017, served on our own DGX Sparks, runs in Pi inside herdr. It audits a
 tiny Bitcoin wallet key generator, proves the worst bug by recovering a real seed phrase, fixes it, and
 reruns the tests. One fixed prompt, no edits.
 
@@ -24,25 +24,25 @@ the Coldcard RNG fallback (Aug 2026): the entropy looked random, but wasn't.
 | `prompt.txt` | The one prompt used in the talk |
 | `seed/` | Clean tinywallet: `keygen.py`, `test_keygen.py`, `wallet.json`, BIP39 `english.txt` |
 | `reset.sh [dir]` | Fresh copy of `seed/` as a git repo in `work/` (or `dir`) |
-| `run.sh` | Show time: reset, then `omp --model $OMP_MODEL "<prompt>"` in `work/` (prompt also on the clipboard on macOS) |
+| `run.sh` | Show time: reset, then `pi --model $PI_MODEL "<prompt>"` in `work/` (prompt also on the clipboard on macOS) |
 | `monitor.sh` | Second pane: `nvidia-smi` on one Spark via `ssh $SPARK_HOST` |
 | `check.sh [dir]` | Grades a run: PoC prints the target phrase, `keygen.py` uses a CSPRNG, tests pass |
-| `rehearse.sh [n]` | Runs the demo headless (`omp -p`) n times and grades each |
+| `rehearse.sh [n]` | Runs the demo headless (`pi -p`) n times and grades each |
 | `reference/poc.py` | Known-good PoC (`python3 reference/poc.py work`); never copied into `work/` |
 
-Needs Python 3.10+ and git on the machine where OMP runs. No pip packages.
+Needs Python 3.10+ and git on the machine where Pi runs. No pip packages.
 
 ## Before the day
 
-1. Find the model id: `omp models` and pick the DeepSeek V4.1 Flash 1017 entry on the Spark provider.
-   `export OMP_MODEL=<that id>`.
+1. Find the model id: `pi config`, or on the MBP it is already `vllm/deepseek-v4.1-flash`.
+   `export PI_MODEL=vllm/deepseek-v4.1-flash`.
 2. Rehearse from the herdr host: `./rehearse.sh 10`. Aim for 10/10; note the slowest time. If a run fails,
-   read `rehearsals/<n>/omp.log` and tighten `prompt.txt`, then re-run all ten.
-3. Check OMP takes the prompt as its first message: `./run.sh` should start the TUI already working. If
-   your build doesn't, start `omp` and paste (`run.sh` puts the prompt on the clipboard on macOS).
+   read `rehearsals/<n>/pi.log` and tighten `prompt.txt`, then re-run all ten.
+3. Check Pi takes the prompt as its first message: `./run.sh` should start the TUI already working. If
+   your build doesn't, start `pi` and paste (`run.sh` puts the prompt on the clipboard on macOS).
 4. Record one clean run as the backup video, at the same font size you'll screen-share.
 5. Set up the fallback model: the same prompt on Qwen 3.8-27B served on the laptop (Splash), fully offline.
-   `OMP_MODEL=<local id> ./rehearse.sh 3`.
+   `PI_MODEL=<local id> ./rehearse.sh 3`.
 
 ## During the talk (remote, from home)
 
