@@ -111,16 +111,17 @@ const TIER_NAME: Record<TierKey, string> = { small: 'Small', mid: 'Medium', big:
 const RELEASES: { date: string; model: string; ours?: boolean }[] = [
   { date: 'JUL 27', model: 'Kimi K3' },
   { date: 'JUL 31', model: 'DeepSeek V4 Flash' },
-  { date: 'AUG 14', model: 'Qwen 3.8 27B', ours: true },
+  { date: 'AUG 14', model: 'Qwen 3.8 27B' },
+  { date: 'AUG 25', model: 'GLM 5.3' },
   { date: 'AUG 26', model: 'GLM 5.3 Flash' },
   { date: 'AUG 26', model: 'Qwen 3.8 Flash Next', ours: true },
   { date: 'SEP 10', model: 'DeepSeek V4.1 Flash' },
   { date: 'SEP 21', model: 'MiMo V2.6 Flash' },
   { date: 'OCT 17', model: 'DeepSeek V4.1 Flash 1017', ours: true },
-  { date: 'OCT 29', model: 'Mistral Large 4' },
   { date: 'NOV 2', model: 'Kimi K3.1 Pro' },
+  { date: 'NOV 20', model: 'Inkling 2 Mini', ours: true },
 ];
-const RELEASE_COUNT = 'Sixteen major open-weight releases in just over three months.';
+const RELEASE_COUNT = 'Nineteen major open-weight releases in just over three months.';
 
 const MODELS: { tier: TierKey; name: string; shape: string; memory: string; fits: string; good: string; licence: string }[] = [
   {
@@ -737,7 +738,7 @@ const Timeline: Page = () => {
         </span>
         <span style={{ fontWeight: 600, color: FONDANT }}>{RELEASE_COUNT}</span>
       </div>
-      <Source>Public weight dates from Hugging Face commit history, retrieved 2026-11-12</Source>
+      <Source>Public weight dates from Hugging Face commit history, retrieved 2026-11-20</Source>
       <Footer />
     </div>
   );
@@ -1136,13 +1137,13 @@ Private: never leaves your LAN. Unlimited: no weekly cap, so agents can run all 
   // 4 Divider: pace
   `[4:00 · 10s] Transition. Why this talk exists in 2026 and not 2025: the open models caught up.`,
   // 5 Timeline
-  `[4:10 · 120s] Public weight dates (HF commits, checked 2026-11-20): Kimi K3 27 Jul; DeepSeek V4 Flash 0731 checkpoint 31 Jul; Qwen 3.8-27B 14 Aug; GLM 5.3 Flash and Qwen 3.8 Flash Next 26 Aug; DeepSeek V4.1 Flash 10 Sep; Xiaomi MiMo V2.6 Flash 21 Sep; DeepSeek V4.1 Flash 1017 on 17 Oct; Mistral Large 4 on 29 Oct (~1T, 49B active, modified-MIT licence); Kimi K3.1 Pro 2 Nov (2.8T).
-Eighteen counts the ones not on the rail too: Qwen 3.8 Max, DeepSeek V4 Pro 0813, GLM 5.3, Reflection Beam 1.0, MiniMax M3.1 Flash, Ling 3.1 Flash, Ripple-65B Preview (4 Nov, Apache 2.0, one Spark) and Arete-27B (6 Nov, a 3.8-27B fine-tune). Nothing bigger than Kimi K3.1 has left a lab since.
+  `[4:10 · 120s] Public weight dates (HF commits, checked 2026-11-20): Kimi K3 27 Jul; DeepSeek V4 Flash 0731 checkpoint 31 Jul; Qwen 3.8-27B 14 Aug; GLM 5.3 on 25 Aug, then GLM 5.3 Flash and Qwen 3.8 Flash Next 26 Aug; DeepSeek V4.1 Flash 10 Sep; Xiaomi MiMo V2.6 Flash 21 Sep; DeepSeek V4.1 Flash 1017 on 17 Oct; Kimi K3.1 Pro 2 Nov (2.8T); Inkling 2 Mini 20 Nov (Apache 2.0).
+Nineteen counts the ones not on the rail too: Qwen 3.8 Max, DeepSeek V4 Pro 0813, Mistral Large 4, Reflection Beam 1.0, MiniMax M3.1 Flash, Ling 3.1 Flash, Ripple-65B Preview (4 Nov, Apache 2.0, one Spark) and Arete-27B (6 Nov, a 3.8-27B fine-tune).
 Your story order: Kimi K3 changed things for cyber work first, then DeepSeek V4 Flash is what made Cake host locally. [14-ai.md § How the turn happened]
 1017 is still the newest DeepSeek Flash. A minor update to V4.1 Flash: much better at agentic coding (Terminal-Bench 4.0 31.2 → 42.3, vendor-reported), shorter answers. On the public Terminal-Bench 4.1 board it sits at 38.5 against Opus 5's 53.3 and Opus 5.5's 65.8 (checked 20 Nov) — the leader moved to 5.5, and the gap is still real.
 The other side of the ledger, so nobody thinks this is one-way: the closed models still lead. GitHub's Copilot Fusion tops the public Terminal-Bench 4.1 board at 71.2 (17 Nov), and Alibaba shipped Qwen 4 as a closed Max model - no weights at all. Many of the best "open" models are distillations of frontier work, and the labs still lead on long-horizon tasks. [14-ai.md § Frontier labs are still ahead] Say it plainly: the argument isn't that open has won. It's that open is now good enough to own.
 Point: you can't un-release weights. Nobody had to ask permission.
-And if the rail feels out of date: the newest one is yesterday's. Inkling 2 Mini landed on 20 Nov, Apache 2.0, small enough for one Spark - which is why this page is the argument and not the archive. [thinkingmachines.ai, 2026-11-20]`,
+The last dot is yesterday's. Inkling 2 Mini on 20 Nov: Apache 2.0, small enough for one Spark, and it's the small tier on the model page. If I'd cut this deck a week ago it wouldn't be on the rail - that's the argument, not the archive. [thinkingmachines.ai, 2026-11-20]`,
   // 6 Licensing
   `[6:10 · 80s] Open weights let you download and run it. Open source also lets you ship, sell and fork it. Many "open source AI" models aren't, and as with source-available Bitcoin software, the distinction matters a lot. [14-ai.md § Licensing matters]
 Today's three: Qwen 3.8-27B is Apache-2.0; DeepSeek V4.1 Flash 1017 is MIT; Qwen 3.8 Flash Next is the Qwen Community License 1.0 (fine for personal and internal use; extra terms above 100M MAU or US$20M monthly revenue, and for model-as-a-service).
