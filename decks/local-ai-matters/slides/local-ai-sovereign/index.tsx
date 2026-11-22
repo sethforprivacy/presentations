@@ -14,6 +14,8 @@ import cakeLogo from './assets/brand/cake-horizontal-fondant.svg';
 import cakeLogoMono from './assets/brand/cake-horizontal-mono-fondant.svg';
 import sethPhoto from './assets/people/seth-ai.png';
 import qrSlides from './assets/qr/slides.svg';
+import sethAmsterdamRoundRight from './assets/seth_amsterdam_round_right.png';
+
 
 /* ───────────────────────── Fonts (Wix Madefor Text + IBM Plex Mono, as in the Cake Wallet app) ───────────────────────── */
 
@@ -625,6 +627,52 @@ const Renting: Page = () => (
   </div>
 );
 
+// This week's proof of the "promise, not a guarantee" line: Dragos canaries vs. "zero data retention" routes.
+const LeakRow = ({ n, children }: { n: string; children: ReactNode }) => (
+  <div style={{ display: 'flex', gap: 28, alignItems: 'flex-start', borderTop: `2px solid ${RULE}`, paddingTop: 26 }}>
+    <Badge n={n} bg={YELLOW} fg={FONDANT} size={56} />
+    <span style={{ fontSize: 32, lineHeight: 1.4 }}>{children}</span>
+  </div>
+);
+
+const ZdrLeak: Page = () => (
+  <div style={root}>
+    <Eyebrow>
+      <Chip bg={ORANGE}>This week</Chip>
+      OpenRouter · Dragos
+    </Eyebrow>
+    <Title top={170}>
+      “Zero data retention” <Em>leaked</Em> anyway.
+    </Title>
+    <div style={{ position: 'absolute', left: PAD_X, top: 330, width: 620, height: 460, boxSizing: 'border-box', background: FONDANT, color: ICING, borderRadius: 'var(--osd-radius)', padding: '44px 48px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+      <span style={{ fontFamily: MONO, fontSize: 24, color: ICING_MUTED }}>ZDR-flagged canary prompts read back by one lab</span>
+      <span style={{ display: 'flex', alignItems: 'baseline', whiteSpace: 'nowrap', fontWeight: 700, lineHeight: 1, letterSpacing: '-0.04em', color: YELLOW }}>
+        <span style={{ fontSize: 96, marginRight: 16 }}>≈</span>
+        <CountUp value={67} style={{ fontSize: 180 }} />
+        <span style={{ fontSize: 110 }}>%</span>
+      </span>
+      <span style={{ fontSize: 30, lineHeight: 1.4, color: ICING_MUTED }}>The privacy flag was set. The secret links got opened anyway.</span>
+    </div>
+    <div style={{ position: 'absolute', left: 800, right: PAD_X, top: 330, display: 'flex', flexDirection: 'column', gap: 30 }}>
+      <LeakRow n="1">
+        Researchers seeded <b>~2 million prompts</b> with secret links and fake keys, July to November.
+      </LeakRow>
+      <LeakRow n="2">
+        Attackers sat <b>inside three inference hosts</b>, copying traffic as it arrived. One Chinese lab fetched links from over half its prompts.
+      </LeakRow>
+      <LeakRow n="3">
+        Today, OpenRouter dropped <b>three providers</b> and pulled the ZDR label from <b>125 endpoints</b>.
+      </LeakRow>
+    </div>
+    <Takeaway tone="yellow">
+      <span style={{ fontFamily: MONO, fontWeight: 400 }}>ZDR</span>
+      A promise about someone else’s server, not a guarantee.
+    </Takeaway>
+    <Source>Dragos, AI supply-chain canary research (2026-11-19) · OpenRouter incident notice (2026-11-22) · The Hacker News</Source>
+    <Footer />
+  </div>
+);
+
 const PointRow = ({ n, title, children }: { n: string; title: ReactNode; children: ReactNode }) => (
   <div style={{ display: 'flex', gap: 36, alignItems: 'flex-start', borderTop: `2px solid ${RULE}`, paddingTop: 30 }}>
     <Badge n={n} bg={BLUE} fg={FONDANT} size={72} />
@@ -1068,7 +1116,7 @@ const Close: Page = () => (
     </p>
     <div style={{ position: 'absolute', left: PAD_X, top: 760, display: 'flex', alignItems: 'center', gap: 32 }}>
       <div style={{ width: 120, height: 120, borderRadius: '50%', overflow: 'hidden', border: `3px solid ${FONDANT}` }}>
-        <img src={sethPhoto} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transform: 'scale(1.7)', transformOrigin: '58% 36%' }} />
+        <img src={sethAmsterdamRoundRight} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transform: 'scale(1.7)', transformOrigin: '58% 36%' }} />
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
         <span style={{ fontSize: 40, fontWeight: 700 }}>Seth For Privacy</span>
@@ -1124,12 +1172,17 @@ export const notes: (string | undefined)[] = [
 Honest arc, briefly: you were a sceptic of AI hype and of hosted AI's privacy for years, and came round this summer once open-weight models got good enough to run yourself. Not an early adopter. [14-ai.md § How the turn happened; voice.md § Mood and register in 2026]
 Set expectations: 25 minutes of talk with a live demo in the middle, then five minutes of questions at the end. If I'm running long, the cut is the licensing page detail and the densification line — say so only if it slips.`,
   // 2 Renting
-  `[0:45 · 120s] Three ways renting bites. Keep it calm, no doom. [voice.md § Never say 1, 14]
+  `[0:45 · 80s] Three ways renting bites - fast: privacy, cost, access. Skip the "absurd bit" paragraph below; the next page proves the same point with harder evidence. Keep it calm, no doom. [voice.md § Never say 1, 14]
 Privacy: what you type into a chatbot is a record of how you think, not just what you know. [voice.md slide-ready line 28, paraphrased] Hosted "we don't log" is the VPN trust model: a promise, not a guarantee. [14-ai.md § 2025-07 spoken]
 Cost (US prices, Nov 2026): ChatGPT Go $8, Plus $20, Pro $100/$200/$500; Claude Pro $20, Max $100, Ultra $200 (Max 20x renamed 30 Oct); Google AI Pro $19.99, Ultra $99.99–199.99. Your view: plans are subsidised and will get narrower as labs chase profit. [14-ai.md § Subscriptions are subsidised]
 Access: Anthropic cut Claude Code weekly limits 17% from mid-September (BleepingComputer, 2026-08-29). OpenAI announced a Pro 200 cut from 20x to 10x Plus usage in early October, then reversed it and doubled limits on 29–30 Oct. Point isn't which way it went: it's that someone else turns the dial. Cake waited months for frontier-lab cyber access and never got in. [14-ai.md § Who gets access]
 The absurd bit, if the room is with you: Fable refused to review a BTCPay plugin it had written itself, and a guardrail blocked a search of your own PR for the word "security" (August). Cake applied to both labs' cyber programs instead, and is still pending. Disclose it plainly: you signed the BPI open-weights letter in August. [14-ai.md § Access, guardrails and open weights]
 Why it matters beyond convenience: as with the GPG export fight, closed models leave you beholden to whatever jurisdiction they live in.`,
+  // 2b ZDR leak (added 2026-11-22; borrow its ~40s from the Renting page's "absurd bit" if the clock is tight)
+  `[2:05 · 40s] The "promise, not a guarantee" line, proved this week. Keep it brief and factual: no naming of the three hosts, nobody has publicly tied them to OpenRouter's three.
+Dragos (HD Moore's team) seeded about two million prompts with unique links and canary credentials, July to November, published 19 Nov. Attackers inside three inference providers copied traffic on arrival. One unnamed Chinese lab fetched the links from more than half the prompts sent to its models, including about two-thirds of requests marked no-data-collection or Zero Data Retention.
+OpenRouter, 22 Nov (today): off-boarded three providers, removed 125 endpoints from ZDR eligibility (flagged ones plus precautionary cuts), notified affected customers; ZDR comes back only after "assurances and validation".
+Line to land: ZDR is a setting on someone else's server. On your own hardware, zero retention is just how it works. [The Hacker News 2026-11-22; dragos.com/blog/ai-supply-chain-security-canary-tokens; openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers]`,
   // 3 Thesis
   `[2:45 · 75s] The core idea for this room: owning your intelligence is self-custody for AI. Sovereign money is the base you build a free life on; your own model is the same kind of base for your thinking. [14-ai.md § Owning your intelligence; voice.md line 90, paraphrased]
 Tie it to the conference's own thread: fewer things in your life that someone else can switch off. A model on your own hardware is one more of those.
@@ -1237,6 +1290,7 @@ export const meta: SlideMeta = {
 export default [
   Cover,
   Renting,
+  ZdrLeak,
   Thesis,
   DividerPace,
   Timeline,
