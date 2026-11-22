@@ -8,6 +8,13 @@ rm -rf "$work"
 cp -R seed "$work"
 cd "$work"
 git init -q
+# The seed repo is throwaway and the machine may have commit.gpgsign=true globally (this MBP does),
+# which fails on the fake tinywallet identity. Disable signing for this repo only, and set the identity
+# here rather than per-command so commits the agent makes during the demo work too.
+git config commit.gpgsign false
+git config tag.gpgsign false
+git config user.name tinywallet
+git config user.email dev@tinywallet.invalid
 git add -A
-git -c user.name=tinywallet -c user.email=dev@tinywallet.invalid commit -q -m "tinywallet: initial commit"
+git commit -q -m "tinywallet: initial commit"
 echo "Fresh tinywallet in $(pwd)"
